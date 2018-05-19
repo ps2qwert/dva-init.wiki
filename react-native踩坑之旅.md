@@ -37,6 +37,8 @@ project(‘:jcore-react-native‘).projectDir = new File(rootProject.projectDir,
 ```
 > android/app/src.../MainApplication.java
 ```
+import cn.jpush.reactnativejpush.JPushPackage;
+public class MainApplication extends Application implements ReactApplication {
     private boolean SHUTDOWN_TOAST = false;
     private boolean SHUTDOWN_LOG = false;
 
@@ -57,4 +59,28 @@ project(‘:jcore-react-native‘).projectDir = new File(rootProject.projectDir,
             );
         }
     };
+}
+```
+> android/app/src.../MainActivity.java
+```
+import android.os.Bundle;
+import cn.jpush.reactnativejpush.JPushPackage;
+import cn.jpush.android.api.JPushInterface;
+    @Override
+    protected void onCreate(Bundle savedInstanceState ) {
+        super.onCreate(savedInstanceState);
+        JPushInterface.init(this);
+    } 
+
+    @Override
+    protected void onPause() {
+        super.onPause();
+        JPushInterface.onPause(this);
+    }
+
+    @Override
+    protected void onResume() {
+        super.onResume();
+        JPushInterface.onResume(this);
+    }
 ```
