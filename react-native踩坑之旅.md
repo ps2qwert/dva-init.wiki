@@ -84,3 +84,9 @@ import cn.jpush.android.api.JPushInterface;
         JPushInterface.onResume(this);
     }
 ```
+
+## View不能直接填写内容
+```
+<View>fjoiuewoif</View> 这样写会红屏
+<View><Text>fjdslf</Text></View> 需要套一层<Text>
+```
