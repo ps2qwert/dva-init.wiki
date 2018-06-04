@@ -92,5 +92,9 @@ import cn.jpush.android.api.JPushInterface;
 ```
 ## TouchableOpacity标签里面只能套一层
 ```
-<TouchableOpacity><View><Text></Text><Image/></View></TouchableOpacity>
+<TouchableOpacity>
+  <View>
+    <Text></Text><Image/>
+  </View>
+</TouchableOpacity>
 ```
