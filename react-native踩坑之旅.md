@@ -90,3 +90,7 @@ import cn.jpush.android.api.JPushInterface;
 <View>fjoiuewoif</View> 这样写会红屏
 <View><Text>fjdslf</Text></View> 需要套一层<Text>
 ```
+## TouchableOpacity标签里面只能套一层
+```
+<TouchableOpacity><View><Text></Text><Image/></View></TouchableOpacity>
+```
