@@ -98,3 +98,6 @@ import cn.jpush.android.api.JPushInterface;
   </View>
 </TouchableOpacity>
 ```
+## android下的物理返回键
+
+## android下modal弹窗显示时，物理返回键无效
