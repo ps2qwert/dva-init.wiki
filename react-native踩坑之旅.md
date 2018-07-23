@@ -98,6 +98,40 @@ import cn.jpush.android.api.JPushInterface;
   </View>
 </TouchableOpacity>
 ```
-## android下的物理返回键
+## android下的物理返回键监听
+```
+constructor(props) {
+  super(props);
+  this._didFocusSubscription = props.navigation.addListener('didFocus', payload =>
+       BackHandler.addEventListener('hardwareBackPress', this.onBackButtonPressAndroid)
+  );
+}
+componentDidMount() {
+    this._willBlurSubscription = this.props.navigation.addListener('willBlur', payload =>
+        BackHandler.removeEventListener('hardwareBackPress', this.onBackButtonPressAndroid)
+    )
+}
+componentWillUnmount() {
+   this._didFocusSubscription && this._didFocusSubscription.remove();
+   this._willBlurSubscription && this._willBlurSubscription.remove();
+}
+
+    onBackButtonPressAndroid = () => {
+        //这里的路由信息是你自己项目中的，通过这个原理，我们还是可以提示一些其他信息，比如表单没填写完整等等
+        console.warn(this.props.navigation.state.routeName)
+        if (this.props.navigation.state.routeName == "Home") {
+            if (this.lastBackPressed && this.lastBackPressed + 2000 >= Date.now()) {
+                //最近2秒内按过back键，可以退出应用。
+                BackHandler.exitApp()
+                return false
+            }
+            this.lastBackPressed = Date.now();
+            toastBottom('再按一次退出应用');
+            return true;
+        } else {
+            return true;
+        }
+    };
+```
 
 ## android下modal弹窗显示时，物理返回键无效
