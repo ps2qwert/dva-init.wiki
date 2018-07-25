@@ -135,3 +135,4 @@ componentWillUnmount() {
 ```
 
 ## android下modal弹窗显示时，物理返回键无效
+> 在onRequestClose方法中通过修改Modal的visible属性为false即可控制其关闭
