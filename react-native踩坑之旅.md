@@ -168,6 +168,10 @@ npm i babel-plugin-transform-decorators-legacy babel-preset-react-native-stage-0
 boderWidth:StyleSheet.hairlineWidth
 ```
 
+## 文本超出显示省略号
+```
+<Text numberOfLines={1}>quwioeuoueqoiueoqwiueioqw</Text>
+```
 
 
 
