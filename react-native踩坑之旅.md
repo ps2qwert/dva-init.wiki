@@ -163,5 +163,12 @@ npm i babel-plugin-transform-decorators-legacy babel-preset-react-native-stage-0
 }
 ```
 
+## 使用小于1的细边框线
+```
+boderWidth:StyleSheet.hairlineWidth
+```
+
+
+
 
 
