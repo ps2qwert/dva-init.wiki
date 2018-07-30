@@ -173,6 +173,7 @@ boderWidth:StyleSheet.hairlineWidth
 <Text numberOfLines={1}>quwioeuoueqoiueoqwiueioqw</Text>
 ```
 
-
+## 使用DeviceEventEmitter做事件监听
+> 做app项目中遇到很常见的一个功能，在其他页面操作完以后回到tabbar页面数据需要刷新
 
 
