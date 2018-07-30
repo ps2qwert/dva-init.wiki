@@ -136,3 +136,24 @@ componentWillUnmount() {
 
 ## android下modal弹窗显示时，物理返回键无效
 > 在onRequestClose方法中通过修改Modal的visible属性为false即可控制其关闭
+
+## ReactNative 中使用Mobx
+> 因为本项目中需要向下深度传递参数，所以我这里使用了mobx进行了统一的状态管理。虽然可以使用react-navigation进行路由跳转来携带参数，不过无疑是比较麻烦的。
+
+> 一开始我在引入mobx遇到了很多问题，不过最大的问题莫过于红屏，最后在github中找到了解决方案，在react-native:0.54中要使用**mobx:3.6.2**和**mobx-react:4.4.3**,不能安装最新版本。
+
+#### 安装
+1.安装依赖
+```
+npm i mobx@3.6.2 mobx-react@4.4.3 --save
+npm i babel-plugin-transform-decorators-legacy babel-preset-react-native-stage-0 --save-dev
+```
+2. 打开 .babelrc 没有就创建一个，配置 babel 插件:
+```
+{
+ 'presets': ['react-native'],
+ 'plugins': ['transform-decorators-legacy']
+}
+```
+
+
