@@ -143,7 +143,7 @@ componentWillUnmount() {
 > 一开始我在引入mobx遇到了很多问题，不过最大的问题莫过于红屏，最后在github中找到了解决方案，在react-native:0.54中要使用**mobx:3.6.2**和**mobx-react:4.4.3**,不能安装最新版本。
 
 #### 安装
-1.安装依赖
+1. 安装依赖
 ```
 npm i mobx@3.6.2 mobx-react@4.4.3 --save
 npm i babel-plugin-transform-decorators-legacy babel-preset-react-native-stage-0 --save-dev
@@ -155,5 +155,13 @@ npm i babel-plugin-transform-decorators-legacy babel-preset-react-native-stage-0
  'plugins': ['transform-decorators-legacy']
 }
 ```
+在vscode中使用装饰器语法会报错，解决方法：
+```
+// 找到 首选项 > 设置 > 工作区设置;
+{
+  "javascript.implicitProjectConfig.experimentalDecorators": true
+}
+```
+
 
 
