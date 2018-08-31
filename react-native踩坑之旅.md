@@ -204,3 +204,14 @@ import { Keyboard } from 'react-native'
  
 Keyboard.dismiss()
 ```
+
+## 使用FlatList加载列表数据
+> 在开发过程中相信大家对列表数据的加载是一定会遇到的。本次项目也是运用比较多的组件，在这里把组件中用的比较多的Props都一一列出来。
+1. **renderItem** 渲染列表dom
+2. **data**  FlatList数据源目前仅支持数组
+3. **ListEmptyComponent** 用来放缺省图的属性
+4. **extraData** 
+5. **keyExtractor** 生成列表key值
+6. **onEndReached** 触底用来加载下一页数据的时候调用
+7. **onRefresh** 下拉刷新
+8. **refreshing** 在等待加载新数据时将此属性设为 true，列表就会显示出一个正在加载的符号
