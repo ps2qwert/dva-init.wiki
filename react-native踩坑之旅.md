@@ -198,3 +198,9 @@ this.deEmitter && this.deEmitter.remove();
   }
 ```
 
+## 自定义隐藏键盘
+```
+import { Keyboard } from 'react-native'
+ 
+Keyboard.dismiss()
+```
