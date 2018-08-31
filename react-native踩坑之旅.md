@@ -187,4 +187,14 @@ this.deEmitter = DeviceEventEmitter.addListener('left', (a) => {
 ```
 this.deEmitter && this.deEmitter.remove();
 ```
+## ios下TextInput不能输入中文
+> 解决方案在shouldComponentUpdate生命周期下写，强制让render进行变化
+```
+  shouldComponentUpdate(nextProps) {
+    const { value, defaultValue } = this.props;
+    return Platform.OS !== 'ios'
+    || (value === nextProps.value && !nextProps.defaultValue)
+    || (defaultValue === nextProps.defaultValue && !nextProps.value);
+  }
+```
 
