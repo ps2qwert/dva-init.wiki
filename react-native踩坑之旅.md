@@ -218,3 +218,12 @@ Keyboard.dismiss()
 
 ## oppo部分机型键盘弹不出来的问题
 > 在开发过程中发现一个难缠的bug，就是在oppo部分机型中，从路由A跳到路由B，再返回路由A的时候，触摸inputText框，键盘有概率弹不出来，最终发现解决办法是，新建一个Modal组件，将其显示后再隐藏，可以解决键盘弹不出来的问题
+
+## ScrollView滑动不灵敏的问题
+> 开发过程中发现ScrollView滑动不灵敏，一开始没有找到问题，最后发现可以在子级套一层TouchableOpacity
+```
+<ScrollView>
+  <TouchableOpacity>
+  </TouchableOpacity>
+</ScrollView>                                                                                                                                                                                                                                                                                                                      
+```
