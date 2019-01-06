@@ -227,3 +227,23 @@ Keyboard.dismiss()
   </TouchableOpacity>
 </ScrollView>                                                                                                                                                                                                                                                                                                                      
 ```
+
+## 字体大小禁止跟随系统大小缩放
+
+> 在android方法可以打开React-native 项目 中 android 文件=>进入到 app 目录> src >main >java > 包名 >MainActivity.java 文件中 头文件中加入
+```
+import android.content.res.Configuration;
+import android.content.res.Resources; 这两个文件
+@Override
+public Resources getResources() {
+ Resources res = super.getResources();
+ Configuration config=new Configuration();
+ config.setToDefaults();
+ res.updateConfiguration(config,res.getDisplayMetrics() );
+ return res;
+}
+```
+> 也可以直接修改源码找到Libraries/Components/TextInput/TextInput.js和Text/Text.js
+```
+将allowFontScaling改为false
+```
